@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>淞哥的大学外语手册</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#0071e3;--red:#d70015;--green:#248a3d;--orange:#b25000;--chip:#f0f0f5}
+body.dark{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--red:#ff6961;--green:#30d158;--orange:#ff9f0a;--chip:#2c2c2e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:32px;margin:8px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.stats{display:flex;gap:16px;align-items:center}
+.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--chip) 0)}
+.ring>div{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring b{font-size:26px;display:block;line-height:1}.ring span{color:var(--muted);font-size:12px}
+.nums{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.nums b{font-size:22px;display:block}.nums span{color:var(--muted);font-size:12px}
+.acc{font-size:15px;margin-bottom:10px}.acc b{font-size:22px}
+h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:13px;text-align:left;cursor:pointer;font-size:15px}
+.pick small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.pick.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 2px;border-radius:9px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.big{width:100%;border:0;background:var(--accent);color:#fff;font-size:17px;font-weight:600;padding:16px;border-radius:16px;cursor:pointer}
+.ghost{width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;padding:13px;border-radius:14px;cursor:pointer}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar .prog{flex:1;color:var(--muted);font-size:14px;text-align:center}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.tag{display:inline-block;background:var(--chip);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:12px;margin-right:6px}
+.tag.warn{color:var(--orange)}
+.stem{font-size:17px;line-height:1.7;margin:14px 0;white-space:pre-wrap;word-break:break-word}
+.opt{display:flex;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:14px;margin-top:10px;font-size:16px;cursor:pointer;line-height:1.5}
+.opt .L{font-weight:700;color:var(--muted);flex:none}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.opt:disabled{cursor:default;opacity:1}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.wordbank span{background:var(--chip);border-radius:10px;padding:7px 11px;font-size:14px}
+.feedback{margin-top:14px;padding:14px;border-radius:14px;font-size:15px;line-height:1.65;display:none;word-break:break-word}
+.feedback.ok{display:block;background:color-mix(in srgb,var(--green) 12%,var(--card))}
+.feedback.no{display:block;background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.feedback.ans{display:block;background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.nav{display:flex;gap:10px;margin-top:16px}.nav button{flex:1}
+.fav{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;flex:none}
+.fav.on{color:#f5a623;border-color:#f5a623}
+.sheet{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sheet button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:10px 0;cursor:pointer;font-size:14px}
+.sheet button.done{border-color:var(--green);color:var(--green)}
+.sheet button.bad{border-color:var(--red);color:var(--red)}
+.sheet button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hidden{display:none!important}
+.note{color:var(--muted);font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+  <header><div><h1>淞哥的大学外语手册</h1><p class="sub">大学外语（上）· 学习通作业题库 90 题</p></div>
+  <button class="iconbtn" id="themeBtn" aria-label="深色模式">☾</button></header>
+  <div class="card"><div class="stats">
+    <div class="ring" id="ring" style="--p:0"><div><div><b id="doneN">0</b><span>/ 90 题</span></div></div></div>
+    <div style="flex:1"><div class="acc"><b id="accN">—</b> <span style="color:var(--muted)">总正确率</span></div>
+    <div class="nums"><div><b id="wrongN" style="color:var(--red)">0</b><span>错题</span></div>
+    <div><b id="favN" style="color:var(--orange)">0</b><span>收藏</span></div>
+    <div><b id="leftN">90</b><span>未刷</span></div></div></div>
+  </div></div>
+  <div class="card"><h2>选择题库</h2><div class="grid" id="chapters"></div></div>
+  <div class="card"><h2>模式</h2>
+    <div class="seg" id="modeSeg"><button data-v="brush" class="on">刷题模式</button><button data-v="memo">背题模式</button></div>
+    <p class="note" id="modeNote">单选、判断点选立刻判对错；选词填空和翻译看答案自评。答错自动进错题本。</p>
+    <div class="seg" id="typeSeg" style="margin-bottom:10px"><button data-v="all" class="on">全部题型</button><button data-v="single">单选</button><button data-v="judge">判断</button><button data-v="fill">选词填空</button><button data-v="translate">翻译</button></div>
+    <div class="seg" id="orderSeg"><button data-v="seq" class="on">按原顺序</button><button data-v="rand">随机打乱</button></div>
+  </div>
+  <button class="big" id="startBtn">开始刷题</button>
+  <div class="row" style="margin-top:10px">
+    <button class="ghost" id="wrongBtn">错题本复习</button>
+    <button class="ghost" id="favBtn">我的收藏</button>
+  </div>
+  <p class="note" style="text-align:center;margin-top:16px">进度、错题、收藏保存在本机浏览器，换设备不互通。翻译只译划线部分，背第一个参考答案。</p>
+</div>
+
+<div class="wrap hidden" id="quiz">
+  <div class="topbar"><button class="ghost" style="width:auto;padding:9px 14px" id="backBtn">← 首页</button>
+  <div class="prog" id="prog"></div>
+  <button class="fav" id="favToggle" aria-label="收藏">☆</button></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="card" id="qcard"></div>
+  <div class="nav"><button class="ghost" id="prevBtn">上一题</button>
+  <button class="ghost" id="sheetBtn">答题卡</button>
+  <button class="big" id="nextBtn" style="flex:1">下一题</button></div>
+  <button class="big hidden" id="examBtn" style="margin-top:12px">开始考试（藏答案自己做）</button>
+  <div class="card hidden" id="sheetCard" style="margin-top:14px"><h2>答题卡</h2><div class="sheet" id="sheet"></div></div>
+</div>
+
+<script>
+const Q = [{"id":0,"ch":"第一单元","no":1,"t":"single","s":"________ to British universities depends on examination results.","o":["A. Admission","B. Entry","C. Admittance","D. Entrance"],"a":"A","ex":"","ww":false},{"id":1,"ch":"第一单元","no":2,"t":"single","s":"The database is only ________ by authorized managers.","o":["A. access","B. accessible","C. approved","D. proved"],"a":"B","ex":"","ww":false},{"id":2,"ch":"第一单元","no":3,"t":"single","s":"This traditional ________ is of indigo blue.","o":["A. institution","B. clothes","C. diversity","D. costume"],"a":"D","ex":"","ww":false},{"id":3,"ch":"第一单元","no":4,"t":"single","s":"These cigarettes are a ________ of the best tobaccos.","o":["A. blend","B. band","C. mess","D. mixture"],"a":"A","ex":"","ww":false},{"id":4,"ch":"第一单元","no":5,"t":"single","s":"The tennis players need total ________ during play.","o":["A. concentration","B. energy","C. depression","D. section"],"a":"A","ex":"","ww":false},{"id":5,"ch":"第一单元","no":6,"t":"single","s":"He ________ that he was innocent.","o":["A. declared","B. admitted","C. revealed","D. disclosed"],"a":"A","ex":"","ww":false},{"id":6,"ch":"第一单元","no":7,"t":"single","s":"Columbus discovered America but did not ________ the new continent.","o":["A. investigate","B. search","C. explore","D. seek"],"a":"C","ex":"","ww":false},{"id":7,"ch":"第一单元","no":8,"t":"single","s":"The trees ________ their foliage every year.","o":["A. refresh","B. grow","C. renew","D. repeat"],"a":"C","ex":"","ww":false},{"id":8,"ch":"第一单元","no":9,"t":"single","s":"Over breakfast we discussed the various _______ for the day.","o":["A. optional","B. samples","C. choice","D. options"],"a":"D","ex":"","ww":false},{"id":9,"ch":"第一单元","no":10,"t":"single","s":"I am well aware that this is a ________ job.","o":["A. rogue","B. tough","C. rough","D. wealthy"],"a":"B","ex":"","ww":false},{"id":10,"ch":"第一单元","no":11,"t":"single","s":"I found their kindness quite ________.","o":["A. overwhelming","B. overweening","C. keen","D. strong"],"a":"A","ex":"","ww":false},{"id":11,"ch":"第一单元","no":12,"t":"single","s":"The captain wasn’t ________ on having him in the team.","o":["A. eager","B. keen","C. overwhelmed","D. anxious"],"a":"B","ex":"","ww":false},{"id":12,"ch":"第一单元","no":13,"t":"single","s":"He was ________ at the prospect of seeing them again.","o":["A. thrilling","B. thrilled","C. blessed","D. emotional"],"a":"B","ex":"","ww":false},{"id":13,"ch":"第一单元","no":14,"t":"single","s":"They ________ against travelling at night in such a dangerous country.","o":["A. advocate","B. recommend","C. counsel","D. consul"],"a":"C","ex":"","ww":false},{"id":14,"ch":"第一单元","no":15,"t":"single","s":"It is absolutely vital that food supplied should be ________.","o":["A. enhanced","B. maintained","C. exhausted","D. sustained"],"a":"B","ex":"","ww":false},{"id":15,"ch":"第一单元","no":16,"t":"fill","s":"Making the choice between our dream universities reflects, in some way, our choice for future life. As Stanford, the author’s dream school, had already given her the offer of a place, she was faced with 1) ____decision-making when she was also accepted by Harvard. Having 2) ____at Harvard, she now feels certain she made the right choice. Harvard provides boundless 3) ____for her to explore as a pre-med student before 4) ____her major. Despite the tremendous academic load, help is always within reach through 5) ____in study groups, or meeting with her proctor or academic adviser. Harvard's extracurricular activities also offer a variety of experiences for her: The Crimson Dance Team 6) ____her passion for dance; the First year Social Committee provides her the chance to demonstrate leadership. She has met 7) ____international students, from whom she draws 8) ____to learn and succeed. Campus facilities are accessible within walking distance, such as the lecture halls where she 9) ____classes and a variety of cafés and restaurants that she 10) ____. She is pleased that she has made the right decision which might pave the way for her to achieve greater excellence in the future.","o":["A) inspiration","B) collaboration","C) accessible","D) frequents","E) admission","F) incredible","G) tough","H) attends","I) declaring","J) renews","K) options","L) community","M) blend","N) passion","O) enrolled"],"a":"(1) G tough; (2) O enrolled; (3) K options; (4) I declaring; (5) B collaboration; (6) J renews; (7) F incredible; (8) A inspiration; (9) H attends; (10) D frequents","ex":"","ww":false},{"id":16,"ch":"第一单元","no":17,"t":"translate","s":"北京大学的成立标志着 中国高等教育近代史的开端 。 ____","o":[],"a":"the beginning of China’s modern history of higher education.","ex":"","ww":true},{"id":17,"ch":"第一单元","no":18,"t":"translate","s":"哈佛及其周边地区值得称道之处是 一切都相当便利 。 :____","o":[],"a":"everything is so accessible.","ex":"","ww":true},{"id":18,"ch":"第一单元","no":19,"t":"translate","s":"虽然哈佛的学业压力会很大 ，但我就是宁愿呆在这里。 ____","o":[],"a":"Being at Harvard can be overwhelming","ex":"","ww":true},{"id":19,"ch":"第一单元","no":20,"t":"translate","s":"我决定先实地考察一下这两所学校再做最后选择 ，没想到的是，我竟然喜欢上了哈佛。 ____","o":[],"a":"I decided to visit both campuses before making my final decision","ex":"","ww":true},{"id":20,"ch":"第一单元","no":21,"t":"translate","s":"时间见证了这所大学悠久的历史 、自由的学术氛围和充满活力的学生生活。 ____","o":[],"a":"Time has witnessed the long history of the university.","ex":"","ww":true},{"id":21,"ch":"第一单元","no":22,"t":"translate","s":"这里的每一个人都热爱学习，期待成功，我只需环顾教室就能获得学习的动力","o":[],"a":"Every single person here has the drive to learn and succeed","ex":"","ww":false},{"id":22,"ch":"第二单元","no":1,"t":"single","s":"The building is partly a museum and partly a private _______.","o":["A. residence","B. place","C. area","D. community"],"a":"A","ex":"","ww":false},{"id":23,"ch":"第二单元","no":2,"t":"single","s":"Stop ________ your foot.","o":["A. reviewing","B. exhibiting","C. tossing","D. wiggling"],"a":"D","ex":"","ww":false},{"id":24,"ch":"第二单元","no":3,"t":"single","s":"It was a bloody ________ between the two armies.","o":["A. encounter","B. rebellion","C. struggle","D. meet"],"a":"A","ex":"","ww":false},{"id":25,"ch":"第二单元","no":4,"t":"single","s":"They conferred on the best way to ________ business.","o":["A. adjust","B. extend","C. expand","D. adopt"],"a":"C","ex":"","ww":false},{"id":26,"ch":"第二单元","no":5,"t":"single","s":"The sun rose above the _______.","o":["A. mood","B. horizon","C. sphere","D. earth"],"a":"B","ex":"","ww":false},{"id":27,"ch":"第二单元","no":6,"t":"single","s":"He has a(n) ________ attitude towards life.","o":["A. definite","B. intelligent","C. assured","D. positive"],"a":"D","ex":"","ww":false},{"id":28,"ch":"第二单元","no":7,"t":"single","s":"We had a party last month, and it was a lot of fun, so let’s have _____ one this month.","o":["A. other","B. more","C. another","D. the other"],"a":"C","ex":"","ww":false},{"id":29,"ch":"第二单元","no":8,"t":"single","s":"I decided to go to the library as soon as I ________.","o":["A. finished what I was doing","B. would finish what I was doing","C. finished what I did","D. finish what I did"],"a":"A","ex":"","ww":false},{"id":30,"ch":"第二单元","no":9,"t":"single","s":"The speaker, ________ for her splendid speeches, was warmly received by the audience.","o":["A. knowing","B. having known","C. being known","D. known"],"a":"D","ex":"","ww":false},{"id":31,"ch":"第二单元","no":10,"t":"single","s":"No sooner had we reached the top of the hill ________ we all sat down to rest.","o":["A. than","B. until","C. when","D. then"],"a":"A","ex":"","ww":false},{"id":32,"ch":"第二单元","no":11,"t":"single","s":"The jeweler will ________ the inside of the ring with her name.","o":["A. engrave","B. cut","C. engross","D. carve"],"a":"A","ex":"","ww":false},{"id":33,"ch":"第二单元","no":12,"t":"single","s":"He was bleeding from a ________ on his forehead.","o":["A. gash","B. ash","C. sash","D. lash"],"a":"A","ex":"","ww":false},{"id":34,"ch":"第二单元","no":13,"t":"single","s":"Let us go to the next ________ on the agenda.","o":["A. matter","B. item","C. debate","D. speech"],"a":"B","ex":"","ww":false},{"id":35,"ch":"第二单元","no":14,"t":"single","s":"They are ________ moving their office outside London.","o":["A. considered","B. pondering","C. negotiating","D. wondering"],"a":"B","ex":"","ww":false},{"id":36,"ch":"第二单元","no":15,"t":"single","s":"Although she ________ the old pot thoroughly, she could not make it look completely clean.","o":["A. screwed","B. scrubbed","C. made","D. polished"],"a":"B","ex":"","ww":false},{"id":37,"ch":"第二单元","no":16,"t":"fill","s":"Family love usually goes unnoticed until we’ve really grown up, but as shown in the text, it is the most valuable treasure left behind. Fond memories of family gatherings sprang up as the author saw ___1___ left behind here and there. Pillows ___2___ on the floor, things mysteriously taking up ___3___ in the toy box, ___4___ animals around the couch, and a baby outfit free of ___5___ all reminded her of the unforgettable happy times she enjoyed with her children. Sometimes, some ___6___ moments in life become merry and joyful memories when we look back on them. But other memories, memories of past hurts, ___7___, bitterness, and anger should be left behind forever, never kept until the next time, never mailed back, never brought with us to the next visit. Every time when she saw her children go off into the ___8___ after the family get-togethers, she ___9___ back to the house, ___10___ the happy memories of love left behind. And at such moments she felt the restlessness ever stronger of having her heart go outside her body walking with her children—a feeling that only someone who has been a parent can fully understand.","o":["A) tossed","B) scrub","C) stain","D) items","E) pondering","F) engrave","G) sink","H) straighten","I) stuffed","J) mysteriously","K) residence","L) distance","M) slipped","N) stressful","O) unforgiveness"],"a":"(1) D items; (2) A tossed; (3) K residence; (4) I stuffed; (5) C stain; (6) N stressful; (7) O unforgiveness; (8) L distance; (9) M slipped; (10) E pondering","ex":"","ww":false},{"id":38,"ch":"第二单元","no":17,"t":"translate","s":"他们被切断了与外界的联系，只有来自朋友和家人的电子邮件和视频信息。 | ____,with only emails and video messages from friends and family.","o":[],"a":"They are cut off from the outside world","ex":"","ww":false},{"id":39,"ch":"第二单元","no":18,"t":"translate","s":"我寻思着，有些记忆总是留存在脑海里，美好的记忆对于我们来说是多么珍贵。 | ____,I reasoned, and what a precious thing good memories are to us.","o":[],"a":"Memories are always left behind","ex":"","ww":false},{"id":40,"ch":"第二单元","no":19,"t":"translate","s":"时间在飞逝，她只好抓紧时间很快决定。 | ____and she had to make a decision soon.","o":[],"a":"Time was slipping away","ex":"","ww":false},{"id":41,"ch":"第二单元","no":20,"t":"translate","s":"我给简打电话提醒她会议已经取消了。 | I called Jane and____.","o":[],"a":"reminded her (that) the conference had been canceled","ex":"","ww":false},{"id":42,"ch":"第二单元","no":21,"t":"translate","s":"即使我们在工作中取得了巨大的成功，我们也不应该自满。 | ____,we should not be conceited.","o":[],"a":"Even if we achieve great success in our work","ex":"","ww":false},{"id":43,"ch":"第二单元","no":22,"t":"translate","s":"充实地过好每一天吧，当你回首人生，必定会发现你的人生没有虚度。 | Live each day fully and____that made a difference.","o":[],"a":"you will look back on a life","ex":"","ww":false},{"id":44,"ch":"第七单元","no":1,"t":"single","s":"They have a stronger ________ of the importance of economic incentives.","o":["A. appreciation","B. learning","C. conception","D. idea"],"a":"A","ex":"","ww":false},{"id":45,"ch":"第七单元","no":2,"t":"single","s":"I believe I am capable of ________ the political consequences accurately.","o":["A. guessing","B. betting","C. calculating","D. computing"],"a":"C","ex":"","ww":false},{"id":46,"ch":"第七单元","no":3,"t":"single","s":"30 percent of reptiles, birds, and fish are currently ________ with extinction.","o":["A. treated","B. threatened","C. danger","D. threatening"],"a":"B","ex":"","ww":false},{"id":47,"ch":"第七单元","no":4,"t":"single","s":"Workers should occasionally walk around, ________ and avoid prolonged periods at the desk.","o":["A. pull","B. lengthen","C. strain","D. stretch"],"a":"D","ex":"","ww":false},{"id":48,"ch":"第七单元","no":5,"t":"single","s":"These companies often encounter many ________ impediments to investment.","o":["A. invisible","B. edible","C. feasible","D. capable"],"a":"A","ex":"","ww":false},{"id":49,"ch":"第七单元","no":6,"t":"single","s":"Running a kitchen ________ a great deal of discipline and speed.","o":["A. including","B. involving","C. involves","D. composes"],"a":"C","ex":"","ww":false},{"id":50,"ch":"第七单元","no":7,"t":"single","s":"He had a(n) ________ at a restaurant in Greek Street at eight.","o":["A. engagement","B. engage","C. contract","D. promise"],"a":"A","ex":"","ww":false},{"id":51,"ch":"第七单元","no":8,"t":"single","s":"I think I would have died of ________.","o":["A. embarrass","B. embarrassing","C. embarrassed","D. embarrassment"],"a":"D","ex":"","ww":false},{"id":52,"ch":"第七单元","no":9,"t":"single","s":"He saw the publication of this book as an embarrassing invasion of his ________.","o":["A. secret","B. privacy","C. private","D. piracy"],"a":"B","ex":"","ww":false},{"id":53,"ch":"第七单元","no":10,"t":"single","s":"The trade imbalance is likely to rise again in 2020. ________ a new set of policy actions will be required soon.","o":["A. Because","B. Nevertheless","C. Hence","D. Since"],"a":"C","ex":"","ww":false},{"id":54,"ch":"第七单元","no":11,"t":"single","s":"Stratford police refuse to comment ________ whether anyone has been arrested.","o":["A. about","B. on","C. at","D. with"],"a":"B","ex":"","ww":false},{"id":55,"ch":"第七单元","no":12,"t":"single","s":"The world will be different, and we will have to be prepared to ________ to the change.","o":["A. adopt","B. adapt","C. accustom","D. adept"],"a":"B","ex":"","ww":false},{"id":56,"ch":"第七单元","no":13,"t":"single","s":"The company has launched a campaign of television ________ and leaflets.","o":["A. commercials","B. commences","C. commerce","D. commercialization"],"a":"A","ex":"","ww":false},{"id":57,"ch":"第七单元","no":14,"t":"single","s":"The general secretary may ________ the president at official ceremonies.","o":["A. present","B. represent","C. representative","D. stand"],"a":"B","ex":"","ww":false},{"id":58,"ch":"第七单元","no":15,"t":"single","s":"He ________ her arms behind her back and clipped a pair of handcuffs on her wrists.","o":["A. dragged","B. pulled","C. stretched","D. twisted"],"a":"D","ex":"","ww":true},{"id":59,"ch":"第七单元","no":16,"t":"fill","s":"Humans perceive social distance, mentally and physically. Two extremes can be ___1___ : untouchability and disconcerting closeness. In some nations, such as Nepal, there seems to be little of privacy. Comparatively, people in ___2___ Britain ___3___ their distance rigidly and strictly, whether the relationship is ___4___ or distant. As times change, some customs, such as kissing and hugging, have ___5___ globally. Choosing an appropriate greeting gesture can be confusing across ___6___ . Greeting gestures are highly culture-specific and may change within a culture according to social status and relationship. A handshake ___7___ friendship and is believed by some to have originated as a gesture of peace from prehistory. It aims at ___8___ the distance, while also conveying trust and ___9___ mutual independence. To love and to be loved, to give and to receive, to offer and to take, these are the things we expect to experience in a good relationship. Being social animals, humans naturally such moments of physical contacts, and welcome the proof that we are not alone. ___10___","o":["A) cultures","B) equality","C) treasure","D) keeping","E) symbolizes","F) respecting","G) observed","H) gesture","I) discovering","J) spread","K) indecent","L) appreciation","M) intimate","N) maintain","O) public"],"a":"(1) G observed; (2) L appreciation; (3) N maintain; (4) M intimate; (5) J spread; (6) A cultures; (7) E symbolizes; (8) D keeping; (9) F respecting; (10) C treasure","ex":"","ww":false},{"id":60,"ch":"第七单元","no":17,"t":"translate","s":"很遗憾，麦克斯不理解生活中的细小的事情。 | It is a pity that Max ____.","o":[],"a":"has no appreciation of the finer things in life","ex":"","ww":true},{"id":61,"ch":"第七单元","no":18,"t":"translate","s":"私人空间的问题是一种微妙的妥协。随着时间的推移和影响的变化，这些问题会变得混乱。 | ____, and as times and influences change they become confused.","o":[],"a":"The questions of personal space are a delicate compromise","ex":"","ww":true},{"id":62,"ch":"第七单元","no":19,"t":"translate","s":"东西方应该为了彼此共同的利益和发展而合作。 | The East and the West should ____.","o":[],"a":"work together for their mutual benefit and progress","ex":"","ww":true},{"id":63,"ch":"第七单元","no":20,"t":"translate","s":"尽管他很生气，他说话还是克制的。 | In spite of his anger, ____.","o":[],"a":"his remarks were restrained","ex":"","ww":true},{"id":64,"ch":"第七单元","no":21,"t":"translate","s":"我们可以以他人为镜，在困难时找到支持和帮助，拥有太多时享受给予之乐。 | ____, support and help in difficulties, the pleasure of giving when we have too much.","o":[],"a":"We find mirrors for ourselves in others","ex":"","ww":true},{"id":65,"ch":"第七单元","no":22,"t":"translate","s":"演员们希望通过他们的演出激励人们，无论是残疾人还是健全人，鼓励他们增强自信、追求快乐、实现人生梦想。 They hope that through their performances, they can inspire others, whether disabled or not, to ____.","o":[],"a":"gain confidence, pursue happiness and fulfill the dream of their lives.","ex":"","ww":false},{"id":66,"ch":"美丽三明专项","no":1,"t":"judge","s":"Wanshouyan archaeological site is 17km east of Nanping downtown and it is famous for the excavation of more than 1,000 stone artifacts from ancient times.","o":["A. 对","B. 错"],"a":"B","ex":"east of Sanming downtown","ww":false},{"id":67,"ch":"美丽三明专项","no":2,"t":"judge","s":"The limestone caves in Wanshouyan serve as Neolithic archaeological sites and represent significant prehistoric human activities in the region.","o":["A. 对","B. 错"],"a":"B","ex":"Paleolithic archaeological sites","ww":false},{"id":68,"ch":"美丽三明专项","no":3,"t":"judge","s":"Xi Jinping, who was the acting governor of Fujian province at the time, issued important directives concerning the Wanshouyan site on January 1st, 2010.","o":["A. 对","B. 错"],"a":"B","ex":"on January 1st, 2000.","ww":false},{"id":69,"ch":"美丽三明专项","no":4,"t":"judge","s":"Wanshouyan archaeological site offers new proof of the shared prehistoric cultural roots between Min and Tai.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":70,"ch":"美丽三明专项","no":5,"t":"judge","s":"The indigenous people living on the borders of Jiangxi, Fujian, and Guangdong played crucial roles in the formation of the Hakka nationality through their interactions with Han migrants from northern regions.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":71,"ch":"美丽三明专项","no":6,"t":"judge","s":"Shibi Village in Youxi County, Sanming City, is known as the “ancestral land of the Hakka People”.","o":["A. 对","B. 错"],"a":"B","ex":"in Ninghua County","ww":false},{"id":72,"ch":"美丽三明专项","no":7,"t":"judge","s":"The Hakka people have played a significant role in China’s historical social transformations since the Song and Yuan dynasties.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":73,"ch":"美丽三明专项","no":8,"t":"judge","s":"The large-scale southward migration of Han people played a key role in the formation of Hakka identity, including in Sanming City.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":74,"ch":"美丽三明专项","no":9,"t":"judge","s":"Zhu Xi associated the four seasons with the Five Elements in his theory of heaven.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":75,"ch":"美丽三明专项","no":10,"t":"judge","s":"Zhu Xi advocated that people should fully indulge their desires to follow natural principles.","o":["A. 对","B. 错"],"a":"B","ex":"restrain desires that violate nature","ww":false},{"id":76,"ch":"美丽三明专项","no":11,"t":"judge","s":"\"Gewu Zhizhi\" refers to gaining knowledge by exploring the principles of things.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":77,"ch":"美丽三明专项","no":12,"t":"judge","s":"In Zhu Xi's view, knowing comes before practicing, but practicing is more important than knowing.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":78,"ch":"美丽三明专项","no":13,"t":"judge","s":"Quanmin Teacher's School was founded during a period of national crisis when China's sovereignty was under threat.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":79,"ch":"美丽三明专项","no":14,"t":"judge","s":"Chen Baochen emphasized in his address that teachers must first cultivate their own character before they can educate others.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":80,"ch":"美丽三明专项","no":15,"t":"judge","s":"Quanmin Teacher's School represented a shift from modern educational institution back to traditional Chinese schooling.","o":["A. 对","B. 错"],"a":"B","ex":"a shift from traditional schooling to a modern educational institution","ww":false},{"id":81,"ch":"美丽三明专项","no":16,"t":"judge","s":"Chen Baochen completely rejected Western learning and insisted on maintaining traditional education without any reforms.","o":["A. 对","B. 错"],"a":"B","ex":"he integrated Western educational concepts and introducing modern, practical subjects","ww":false},{"id":82,"ch":"美丽三明专项","no":17,"t":"judge","s":"During the Anti-Japanese War, the education system focused solely on combat skills rather than physical and mental development.","o":["A. 对","B. 错"],"a":"B","ex":"focuses on the comprehensive development","ww":false},{"id":83,"ch":"美丽三明专项","no":18,"t":"judge","s":"\"Learning to use the pen\" aims to train teachers who can integrate school education with community life and social governance.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":84,"ch":"美丽三明专项","no":19,"t":"judge","s":"The agricultural education only involves theoretical study of agriculture without practical production activities.","o":["A. 对","B. 错"],"a":"B","ex":"combines production labour with brainpower","ww":false},{"id":85,"ch":"美丽三明专项","no":20,"t":"judge","s":"\"Learning to use the gun\" combines military knowledge with moral discipline and aims to cultivate the national spirit.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":86,"ch":"美丽三明专项","no":21,"t":"judge","s":"The guerrilla forces in western Fujian failed to rely on the local population and were quickly defeated during the Nationalist \"mopping-up\" campaigns.","o":["A. 对","B. 错"],"a":"B","ex":"crush the Nationalist forces’ repeated “mopping-up” campaigns","ww":false},{"id":87,"ch":"美丽三明专项","no":22,"t":"judge","s":"As the War of Resistance against Japan was nearing victory, the Communist Party forces in northwest Fujian took no action against Kuomintang suppression and instead disbanded.","o":["A. 对","B. 错"],"a":"B","ex":"initiated self-defence measures","ww":false},{"id":88,"ch":"美丽三明专项","no":23,"t":"judge","s":"During the War of Resistance against Japan, Yong'an became an important cultural and publishing center where patriotic intellectuals gathered to support the anti-Japanese cause.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false},{"id":89,"ch":"美丽三明专项","no":24,"t":"judge","s":"During the Anti-Japanese War, the people of Sanming actively boycotted Japanese goods and donated money and materials to support the front line under the leadership of the Communist Party.","o":["A. 对","B. 错"],"a":"A","ex":"","ww":false}];
+const CHAPTERS = ["全部题目","第一单元","第二单元","第七单元","美丽三明专项"];
+const TNAME = {single:"单选题", judge:"判断题", fill:"选词填空", translate:"句子翻译"};
+const $ = id => document.getElementById(id);
+let store = JSON.parse(localStorage.getItem("daxue-waiyu-v1") || '{"rec":{},"dark":false}');
+const save = () => localStorage.setItem("daxue-waiyu-v1", JSON.stringify(store));
+const rec = id => store.rec[id] || (store.rec[id] = {att:0,ok:0,streak:0,wrong:false,fav:false});
+let sel = {ch:"全部题目", mode:"brush", order:"seq", type:"all"};
+let session = null;
+
+function applyTheme(){ document.body.classList.toggle("dark", !!store.dark); $("themeBtn").textContent = store.dark ? "☀" : "☾"; }
+$("themeBtn").onclick = () => { store.dark = !store.dark; save(); applyTheme(); };
+
+function pool(){ return Q.filter(q => (sel.ch==="全部题目"||q.ch===sel.ch) && (sel.type==="all"||q.t===sel.type)); }
+function renderHome(){
+  const done = Q.filter(q => (store.rec[q.id]||{}).att>0).length;
+  const att = Q.reduce((s,q)=>s+((store.rec[q.id]||{}).att||0),0);
+  const ok  = Q.reduce((s,q)=>s+((store.rec[q.id]||{}).ok||0),0);
+  $("doneN").textContent = done; $("leftN").textContent = 90-done;
+  $("ring").style.setProperty("--p", Math.round(done/90*100));
+  $("accN").textContent = att ? Math.round(ok/att*100)+"%" : "—";
+  $("wrongN").textContent = Q.filter(q=>(store.rec[q.id]||{}).wrong).length;
+  $("favN").textContent = Q.filter(q=>(store.rec[q.id]||{}).fav).length;
+  $("chapters").innerHTML = CHAPTERS.map(c=>{
+    const qs = c==="全部题目"?Q:Q.filter(q=>q.ch===c);
+    const kinds = [...new Set(qs.map(q=>TNAME[q.t]))].join(" · ");
+    return `<button class="pick ${sel.ch===c?'on':''}" data-ch="${c}">${c}<small>${qs.length} 题 · ${kinds}</small></button>`;
+  }).join("");
+  document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{sel.ch=b.dataset.ch;renderHome();});
+  $("startBtn").textContent = (sel.mode==="memo"?"开始背题":"开始刷题") + `（${pool().length} 题）`;
+}
+function seg(id,key,cb){ $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $(id).querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); sel[key]=b.dataset.v; cb&&cb(); renderHome(); }); }
+seg("modeSeg","mode",()=>$("modeNote").textContent = sel.mode==="memo" ? "题目和答案一起看，背完点「开始考试」藏答案自测。" : "单选、判断点选立刻判对错；选词填空和翻译看答案自评。答错自动进错题本。");
+seg("orderSeg","order"); seg("typeSeg","type");
+
+function start(ids, phase){
+  if(!ids.length){ alert("这里还没有题"); return; }
+  if(sel.order==="rand" && phase!=="exam") ids = [...ids].sort(()=>Math.random()-.5);
+  session = {ids, idx:0, phase, answered:{}, picked:{}, shown:{}};
+  $("home").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  $("sheetCard").classList.add("hidden"); renderQ();
+}
+$("startBtn").onclick = () => start(pool().map(q=>q.id), sel.mode==="memo"?"memo":"brush");
+$("wrongBtn").onclick = () => start(Q.filter(q=>(store.rec[q.id]||{}).wrong).map(q=>q.id), "brush");
+$("favBtn").onclick = () => start(Q.filter(q=>(store.rec[q.id]||{}).fav).map(q=>q.id), "brush");
+$("backBtn").onclick = () => { $("quiz").classList.add("hidden"); $("home").classList.remove("hidden"); renderHome(); };
+$("examBtn").onclick = () => { session.phase="exam"; session.idx=0; session.answered={}; session.picked={}; session.shown={}; renderQ(); };
+$("prevBtn").onclick = () => { if(session.idx>0){session.idx--;renderQ();} };
+$("nextBtn").onclick = () => {
+  if(session.idx < session.ids.length-1){ session.idx++; renderQ(); }
+  else { const a=Object.values(session.answered); const ok=a.filter(x=>x).length;
+    alert(session.phase==="memo" ? "背完啦，点下面「开始考试」自测一遍。" : `本轮完成：答了 ${a.length} 题，答对 ${ok} 题。错题已进错题本。`);
+    if(session.phase!=="memo") $("backBtn").click(); }
+};
+$("sheetBtn").onclick = () => { $("sheetCard").classList.toggle("hidden"); renderSheet(); };
+$("favToggle").onclick = () => { const q=Q[session.ids[session.idx]]; const r=rec(q.id); r.fav=!r.fav; save(); renderQ(); };
+
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function record(q, correct){
+  const r = rec(q.id); r.att++; if(correct){ r.ok++; r.streak++; if(r.streak>=3) r.wrong=false; }
+  else { r.streak=0; r.wrong=true; } save();
+}
+function answerText(q){
+  if(q.t==="fill") return q.a.split(";").map(s=>esc(s.trim())).join("<br>");
+  if(q.t==="translate") return esc(q.a);
+  const opt = q.o.find(o=>o.startsWith(q.a+".")||o.startsWith(q.a+"、"));
+  return q.a + (opt ? ". " + esc(opt.replace(/^[A-D][.、]\s*/,"")) : "");
+}
+function renderQ(){
+  const q = Q[session.ids[session.idx]], r = store.rec[q.id]||{};
+  $("prog").textContent = `第 ${session.idx+1} / ${session.ids.length} 题 · ${q.ch} 第${q.no}题`;
+  $("barFill").style.width = ((session.idx+1)/session.ids.length*100)+"%";
+  $("favToggle").textContent = r.fav ? "★" : "☆"; $("favToggle").classList.toggle("on", !!r.fav);
+  $("examBtn").classList.toggle("hidden", session.phase!=="memo");
+  $("nextBtn").textContent = session.idx===session.ids.length-1 ? "完成" : "下一题";
+  let tags = `<span class="tag">${TNAME[q.t]}</span><span class="tag">${q.ch}</span>`;
+  if(q.ww) tags += `<span class="tag warn">★当时答错</span>`;
+  let h = tags + `<div class="stem">${esc(q.s)}</div>`;
+  const answered = session.answered[q.id] !== undefined;
+  const memo = session.phase==="memo";
+  if(q.t==="single" || q.t==="judge"){
+    h += q.o.map(o=>{ const L=o[0]; let cls="opt";
+      if(memo && L===q.a) cls+=" right";
+      if(answered){ if(L===q.a) cls+=" right"; else if(session.picked[q.id]===L) cls+=" wrong"; }
+      return `<button class="${cls}" data-l="${L}" ${answered||memo?"disabled":""}><span class="L">${L}</span><span>${esc(o.replace(/^[A-D][.、]\s*/,""))}</span></button>`;
+    }).join("");
+    if(memo) h += `<div class="feedback ok">正确答案：${answerText(q)}${q.ex?`<br><span class="note">解析：${esc(q.ex)}</span>`:""}</div>`;
+  } else {
+    if(q.t==="fill") h += `<div class="wordbank">${q.o.map(o=>`<span>${esc(o)}</span>`).join("")}</div>`;
+    if(memo || answered || session.shown[q.id]){
+      h += `<div class="feedback ans">参考答案：<br>${answerText(q)}</div>`;
+      if(!memo && !answered)
+        h += `<div class="row" style="margin-top:12px"><button class="ghost" id="selfOk" style="color:var(--green);border-color:var(--green)">我答对了</button><button class="ghost" id="selfNo" style="color:var(--red);border-color:var(--red)">我答错了</button></div>`;
+    } else {
+      h += `<button class="big" id="showAns" style="margin-top:12px">看答案</button>`;
+    }
+  }
+  h += `<div class="feedback" id="fb"></div>`;
+  $("qcard").innerHTML = h;
+  if(answered) showFb(q, session.answered[q.id]);
+  $("qcard").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    session.picked[q.id] = b.dataset.l; const ok = b.dataset.l===q.a;
+    session.answered[q.id]=ok; record(q,ok); renderQ();
+  });
+  const show = $("showAns");
+  if(show) show.onclick = () => { session.shown[q.id]=true; renderQ(); };
+  const so = $("selfOk"), sn = $("selfNo");
+  if(so) so.onclick = () => { session.answered[q.id]=true; record(q,true); renderQ(); };
+  if(sn) sn.onclick = () => { session.answered[q.id]=false; record(q,false); renderQ(); };
+  renderSheet();
+}
+function showFb(q, ok){
+  const fb = $("fb"); if(!fb) return;
+  fb.className = "feedback " + (ok?"ok":"no");
+  fb.innerHTML = (ok?"✓ 答对了":"✗ 答错了，已进错题本") +
+    ((q.t==="single"||q.t==="judge") ? `<br>正确答案：${answerText(q)}` : "") +
+    (q.ex ? `<br><span class="note">解析：${esc(q.ex)}</span>` : "");
+}
+function renderSheet(){
+  if(!session) return;
+  $("sheet").innerHTML = session.ids.map((id,i)=>{
+    const a = session.answered[id];
+    return `<button class="${i===session.idx?'cur':a===true?'done':a===false?'bad':''}" data-i="${i}">${i+1}</button>`;
+  }).join("");
+  $("sheet").querySelectorAll("button").forEach(b=>b.onclick=()=>{session.idx=+b.dataset.i;renderQ();});
+}
+applyTheme(); renderHome();
+</script>
+</body>
+</html>
